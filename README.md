@@ -75,15 +75,7 @@ docker exec pg-demo pg_isready -U admin -d mydb
 docker run -d --name spring-demo --network demo-net -p 8080:8080 -e SPRING_DATASOURCE_URL=jdbc:postgresql://pg-demo:5432/mydb -e SPRING_DATASOURCE_USERNAME=admin -e SPRING_DATASOURCE_PASSWORD=change-me spring-boot-demo:postgres
 ```
 Attendre que PostgreSQL soit prêt, puis exécuter la dernière commande. Le mot de passe est une valeur d'exemple à remplacer dans les deux commandes. Le code ne réalise pas de requête SQL : le profil est fourni pour l'intégration facultative.
+<img width="340" height="117" alt="image" src="https://github.com/user-attachments/assets/026b0014-3edb-4318-96c8-f56bf604cf7c" />
+<img width="320" height="145" alt="image" src="https://github.com/user-attachments/assets/a4b61729-f03d-4f5f-824a-ab47d99b65a0" />
 
-## Vérifications locales sans Maven ni Docker
-Le dossier local contient une vérification des messages Java et un petit serveur HTTP Java standard qui réutilise GreetingMessages.
-```bash
-mkdir -p local/classes
-javac --release 17 -d local/classes src/main/java/com/example/demo/GreetingMessages.java local/GreetingCheck.java local/LocalPreview.java
-java -cp local/classes GreetingCheck
-java -cp local/classes LocalPreview
-```
-Sur PowerShell, utiliser New-Item -ItemType Directory -Force local/classes à la place de mkdir -p.
-Tester http://localhost:18081/hello et http://localhost:18081/greet.
-Ces vérifications n'exécutent pas Spring Boot. Maven, Spring Boot et Docker n'ont pas été exécutés dans l'environnement de création du ZIP.
+
